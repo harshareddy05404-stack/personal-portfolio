@@ -62,6 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
   const form = document.getElementById("contact-form");
+  emailjs.init({
+  publicKey: "V-EJcbsC1NPJJ9PNK"
+});
   const status = document.getElementById("form-status");
   const fields = {
     name: document.getElementById("name"),
@@ -119,6 +122,20 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    status.textContent = "The form is ready, but no email service is configured. Please use the email or LinkedIn details above.";
+    status.textContent = "Sending message...";
+
+emailjs.send("service_4drk93r", "template_f6tnjcu", {
+  name: fields.name.value.trim(),
+  email: fields.email.value.trim(),
+  message: fields.message.value.trim()
+})
+.then(() => {
+  status.textContent = "Message sent successfully!";
+  form.reset();
+})
+.catch((error) => {
+  console.error("EmailJS error:", error);
+  status.textContent = "Sorry, message could not be sent. Please try again.";
+});
   });
 });
